@@ -67,6 +67,19 @@ public class GamepadItemRenderer extends BlockEntityWithoutLevelRenderer {
         if (minecraft.player == null) return;
 
         poseStack.pushPose();
+        applyFirstPersonPose(poseStack, hand, pitch, equipProgress, swingProgress, () -> {
+            renderMapHand(poseStack, buffer, packedLight, HumanoidArm.RIGHT);
+            renderMapHand(poseStack, buffer, packedLight, HumanoidArm.LEFT);
+        });
+        render3d(poseStack, buffer, packedLight, minecraft.player.getItemInHand(hand), true);
+        poseStack.popPose();
+    }
+
+    public static void applyFirstPersonPose(PoseStack poseStack, InteractionHand hand, float pitch,
+                                            float equipProgress, float swingProgress, Runnable drawHands) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null) return;
+
         if (hand == InteractionHand.MAIN_HAND && minecraft.player.getOffhandItem().isEmpty()) {
             float swingRoot = Mth.sqrt(swingProgress);
             float tX = -0.2F * Mth.sin(swingProgress * (float)Math.PI);
@@ -76,18 +89,16 @@ public class GamepadItemRenderer extends BlockEntityWithoutLevelRenderer {
             float pitchAngle = calculateMapTilt(pitch);
             poseStack.translate(0.0F, 0.04F + equipProgress * -1.2F + pitchAngle * -0.5F, -0.72F);
             poseStack.mulPose(Axis.XP.rotationDegrees(pitchAngle * -85.0F));
-            if (!minecraft.player.isInvisible()) {
+            if (drawHands != null && !minecraft.player.isInvisible()) {
                 poseStack.pushPose();
                 poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
-                renderMapHand(poseStack, buffer, packedLight, HumanoidArm.RIGHT);
-                renderMapHand(poseStack, buffer, packedLight, HumanoidArm.LEFT);
+                drawHands.run();
                 poseStack.popPose();
             }
 
             poseStack.mulPose(Axis.XP.rotationDegrees(Mth.sin(swingRoot * (float)Math.PI) * 20.0F));
             poseStack.scale(1.01F, 1.01F, 1.01F);
             poseStack.translate(0.0F, -0.12F, -0.14F);
-            render3d(poseStack, buffer, packedLight, minecraft.player.getMainHandItem(), true);
         } else {
             HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? minecraft.player.getMainArm() : minecraft.player.getMainArm().getOpposite();
             float side = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
@@ -95,9 +106,7 @@ public class GamepadItemRenderer extends BlockEntityWithoutLevelRenderer {
             poseStack.mulPose(Axis.YP.rotationDegrees(side * -25.0F));
             poseStack.mulPose(Axis.XP.rotationDegrees(12.0F));
             poseStack.scale(0.44F, 0.44F, 0.44F);
-            render3d(poseStack, buffer, packedLight, minecraft.player.getItemInHand(hand), true);
         }
-        poseStack.popPose();
     }
 
     private static float calculateMapTilt(float pitch) {

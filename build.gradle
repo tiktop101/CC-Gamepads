@@ -6,7 +6,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.78'
 }
 
-version = '1.0.0-neoforge-1.21.1'
+version = '1.0.3-neoforge-1.21.1'
 group = 'com.tom.ccgamepads'
 
 base { archivesName = 'ccgamepads' }
@@ -49,8 +49,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly files('../directgpuneoforge1.21.1/libs/cc-tweaked-1.21.1-forge-1.117.1.jar')
-    runtimeOnly files('../directgpuneoforge1.21.1/libs/cc-tweaked-1.21.1-forge-1.117.1.jar')
+    compileOnly files('../dgpumodern/libs/cc-tweaked-1.21.1-forge-1.117.1.jar')
+    runtimeOnly files('../dgpumodern/libs/cc-tweaked-1.21.1-forge-1.117.1.jar')
 }
 
 jar {

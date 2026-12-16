@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="ccgamepads"
-version="1.0.0-neoforge-1.21.1"
+version="1.0.3-neoforge-1.21.1"
 displayName="CC: Gamepads"
 authors="Tom"
 description='''A CC:Tweaked gamepad peripheral with bindable handheld "gamepad items""".'''
