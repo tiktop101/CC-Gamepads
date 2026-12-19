@@ -234,3 +234,6 @@ Clients can add extra mappings, if needed here:
 config/ccgamepads/gamecontrollerdb.txt
 ```
 
+
+## License
+Licensed under the Source-Available License v1.0, see [LICENSE.md](LICENSE.md). Releases published before 19 December 2026 remain under the Mozilla Public License 2.0.
